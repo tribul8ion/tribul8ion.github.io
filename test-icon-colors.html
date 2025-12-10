@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Test Icon Colors - Catppuccin Startpage</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e1e2e 0%, #181825 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .category {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #8B5CF6;
+        }
+        .category h3 {
+            margin-top: 0;
+            color: #8B5CF6;
+        }
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        .icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+        }
+        .link-name {
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+        .link-url {
+            font-size: 11px;
+            color: #888;
+            margin-top: 2px;
+        }
+        .color-info {
+            font-size: 10px;
+            color: #666;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Test Icon Colors</h1>
+        
+        <div class="category">
+            <h3>Social Networks</h3>
+            <div class="links-grid" id="social-links"></div>
+        </div>
+
+        <div class="category">
+            <h3>Google Services</h3>
+            <div class="links-grid" id="google-links"></div>
+        </div>
+
+        <div class="category">
+            <h3>Forums & Communities</h3>
+            <div class="links-grid" id="forum-links"></div>
+        </div>
+
+        <div class="category">
+            <h3>Tech & Development</h3>
+            <div class="links-grid" id="tech-links"></div>
+        </div>
+
+        <div class="category">
+            <h3>Search Engines</h3>
+            <div class="links-grid" id="search-links"></div>
+        </div>
+    </div>
+
+    <script src="src/common/icon-palette.js"></script>
+    <script>
+        // Test data from userconfig.js
+        const testLinks = {
+            social: [
+                { name: '/twitch/', url: 'https://twitch.com' },
+                { name: '/trovo/', url: 'https://trovo.live/games/LineageII' },
+                { name: '/youtube/', url: 'https://youtube.com' },
+                { name: '/pikabu/', url: 'http://pikabu.ru/' },
+                { name: '/vk/', url: 'https://vk.com' }
+            ],
+            google: [
+                { name: '/google/', url: 'http://google.com' },
+                { name: '/gmail/', url: 'https://mail.google.com/mail/u/0/' },
+                { name: '/keep/', url: 'https://keep.google.com/' },
+                { name: '/photos/', url: 'https://photos.google.com/?pli=1/' },
+                { name: '/maps/', url: 'https://www.google.com/maps' }
+            ],
+            forums: [
+                { name: '/darkside/', url: 'https://www.darkside.ru/news/' },
+                { name: '/drive2/', url: 'https://www.drive2.ru/' },
+                { name: '/4pda/', url: 'https://4pda.to/forum/index.php?showtopic=1045442' },
+                { name: '/govorim.us/', url: 'https://forum.govorimpro.us/' },
+                { name: '/pb/', url: 'https://pb.wtf/' },
+                { name: '/trntgms/', url: 'https://torrent-games.net/' },
+                { name: '/defo/', url: 'https://danieldefo.ru/' }
+            ],
+            tech: [
+                { name: 'yamusic', url: 'https://music.yandex.ru/home' },
+                { name: 'psdly', url: 'https://www.psdly.com/' },
+                { name: '2ch', url: 'https://2ch.hk/' },
+                { name: '/ixbt/', url: 'https://www.ixbt.com/' },
+                { name: 'fasterthanli', url: 'https://fasterthanli.me/articles' },
+                { name: 'dev.to', url: 'https://dev.to' },
+                { name: ' docs', url: 'https://doc.rust-lang.org/book/' }
+            ],
+            search: [
+                { name: 'PerplexityAI', url: 'https://www.perplexity.ai/search/?q=' },
+                { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=' },
+                { name: 'Google', url: 'https://google.com/search?q=' },
+                { name: 'ya.ru', url: 'https://ya.ru/search/?text=' },
+                { name: 'Youtube', url: 'https://youtube.com/results?search_query=' },
+                { name: 'Wikipedia', url: 'https://en.wikipedia.org/w/index.php?search=' }
+            ]
+        };
+
+        function createLinkItem(link) {
+            const color = getIconColor(link.url);
+            const domain = new URL(link.url).hostname.replace('www.', '');
+            
+            return `
+                <div class="link-item">
+                    <div class="icon" style="background-color: ${color}">
+                        ${domain.charAt(0).toUpperCase()}
+                    </div>
+                    <div>
+                        <div class="link-name">${link.name}</div>
+                        <div class="link-url">${domain}</div>
+                    </div>
+                    <div class="color-info">${color}</div>
+                </div>
+            `;
+        }
+
+        function renderLinks(category, links) {
+            const container = document.getElementById(category + '-links');
+            container.innerHTML = links.map(createLinkItem).join('');
+        }
+
+        // Render all categories
+        Object.keys(testLinks).forEach(category => {
+            renderLinks(category, testLinks[category]);
+        });
+
+        // Test function for console
+        window.testIconColor = function(url) {
+            const color = getIconColor(url);
+            console.log(`URL: ${url}`);
+            console.log(`Color: ${color}`);
+            return color;
+        };
+
+        console.log('Icon color testing loaded!');
+        console.log('Use testIconColor("https://example.com") to test any URL');
+    </script>
+</body>
+</html>

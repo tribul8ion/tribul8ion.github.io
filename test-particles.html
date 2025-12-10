@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Test Particles - Catppuccin Startpage</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e1e2e 0%, #181825 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #ff6b6b;
+        }
+        .test-button {
+            background: #007acc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background: #005a9e;
+        }
+        .info-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <h1>✨ Test Particles</h1>
+        
+        <div class="test-section">
+            <h3>Проверка particles.js</h3>
+            <p>Этот тест проверяет, что particles.js работает корректно.</p>
+            <p><strong>Статус:</strong> <span id="particles-status">Проверка...</span></p>
+        </div>
+
+        <div class="test-section">
+            <h3>Тестовые кнопки</h3>
+            <button class="test-button" onclick="initParticles()">Initialize Particles</button>
+            <button class="test-button" onclick="destroyParticles()">Destroy Particles</button>
+            <button class="test-button" onclick="checkParticles()">Check Status</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Информация о particles</h3>
+            <div class="info-box" id="particles-info">
+                <div><strong>particles.js loaded:</strong> <span id="js-loaded"></span></div>
+                <div><strong>Container exists:</strong> <span id="container-exists"></span></div>
+                <div><strong>Instance created:</strong> <span id="instance-created"></span></div>
+                <div><strong>Canvas element:</strong> <span id="canvas-element"></span></div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Консольные команды</h3>
+            <div class="info-box">
+// Проверить загрузку particles.js
+console.log('particlesJS available:', typeof particlesJS !== 'undefined');
+
+// Инициализировать particles
+particlesJS('particles-js', {
+  particles: {
+    number: { value: 80 },
+    color: { value: "#ffffff" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5 },
+    size: { value: 3 },
+    move: { enable: true, speed: 2 }
+  },
+  interactivity: {
+    events: { onhover: { enable: true, mode: "repulse" } }
+  }
+});
+
+// Уничтожить particles
+if (window.particlesInstance) {
+  window.particlesInstance.pJS.fn.vendors.destroypJS();
+}
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles.js library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        let particlesInstance = null;
+
+        function initParticles() {
+            if (typeof particlesJS === 'undefined') {
+                document.getElementById('particles-status').textContent = 'particles.js not loaded!';
+                return;
+            }
+
+            const config = {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#ffffff" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    move: { 
+                        enable: true, 
+                        speed: 2, 
+                        direction: "none",
+                        random: false,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    },
+                    modes: {
+                        repulse: { distance: 100, duration: 0.4 },
+                        push: { particles_nb: 4 }
+                    }
+                },
+                retina_detect: true
+            };
+
+            try {
+                particlesInstance = particlesJS('particles-js', config);
+                document.getElementById('particles-status').textContent = 'Particles initialized successfully!';
+                console.log('Particles initialized successfully');
+            } catch (error) {
+                document.getElementById('particles-status').textContent = 'Error: ' + error.message;
+                console.error('Error initializing particles:', error);
+            }
+        }
+
+        function destroyParticles() {
+            if (particlesInstance) {
+                try {
+                    particlesInstance.pJS.fn.vendors.destroypJS();
+                    particlesInstance = null;
+                    document.getElementById('particles-status').textContent = 'Particles destroyed';
+                    console.log('Particles destroyed');
+                } catch (error) {
+                    console.error('Error destroying particles:', error);
+                }
+            } else {
+                document.getElementById('particles-status').textContent = 'No particles instance to destroy';
+            }
+        }
+
+        function checkParticles() {
+            const jsLoaded = typeof particlesJS !== 'undefined';
+            const containerExists = document.getElementById('particles-js') !== null;
+            const instanceCreated = particlesInstance !== null;
+            const canvasElement = document.querySelector('#particles-js canvas') !== null;
+
+            document.getElementById('js-loaded').textContent = jsLoaded ? 'Yes' : 'No';
+            document.getElementById('container-exists').textContent = containerExists ? 'Yes' : 'No';
+            document.getElementById('instance-created').textContent = instanceCreated ? 'Yes' : 'No';
+            document.getElementById('canvas-element').textContent = canvasElement ? 'Yes' : 'No';
+
+            if (jsLoaded && containerExists) {
+                document.getElementById('particles-status').textContent = 'Ready to initialize particles';
+            } else {
+                document.getElementById('particles-status').textContent = 'Not ready - check requirements';
+            }
+        }
+
+        // Auto-check on load
+        setTimeout(checkParticles, 1000);
+        
+        // Auto-initialize after 2 seconds
+        setTimeout(() => {
+            if (typeof particlesJS !== 'undefined') {
+                initParticles();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

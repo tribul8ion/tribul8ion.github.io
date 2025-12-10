@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current Configuration Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            background-image: url("");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 50% 50%;
+            mix-blend-mode: screen;
+            filter: blur(0.5px);
+        }
+        
+        .controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .controls h2 {
+            margin-top: 0;
+        }
+        
+        button {
+            background: #4a9bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #3a8beb;
+        }
+        
+        .info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="controls">
+        <h2>Current Configuration Test</h2>
+        <p>Testing the exact configuration from background-animations.component.js</p>
+        <button onclick="toggleParticles()">Toggle Particles</button>
+        <button onclick="resetParticles()">Reset Particles</button>
+    </div>
+    
+    <div class="info">
+        <h3>About this test:</h3>
+        <p>This page uses the exact same configuration that should be in your background-animations.component.js file.</p>
+        <p>If you don't see any difference between this and the previous test, the issue might be with how the component is being loaded in your main application.</p>
+    </div>
+
+    <!-- particles.js library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Exact configuration from background-animations.component.js
+        function getParticlesConfig() {
+            const speedMult = 1; // Default speed multiplier
+            const densityMult = 1; // Default density multiplier
+            
+            return {
+                particles: {
+                    number: { 
+                        value: 400 * densityMult, 
+                        density: { enable: true, value_area: 3000 * densityMult } 
+                    },
+                    color: { 
+                        // Fire palette: orange, red-orange, golden, red
+                        value: ["#ff9c00", "#ff3b00", "#ff6b00", "#ff0000", "#ffd100"]
+                    },
+                    shape: {
+                        type: "circle",
+                        stroke: { width: 0, color: "#000000" },
+                        polygon: { nb_sides: 3 },
+                        image: { src: "img/github.svg", width: 100, height: 100 }
+                    },
+                    opacity: {
+                        value: 0.5,
+                        random: true,
+                        anim: { enable: false, speed: 1, opacity_min: 0.1, sync: false }
+                    },
+                    size: {
+                        value: 2,
+                        random: true,
+                        anim: { enable: true, speed: 5 * speedMult, size_min: 0, sync: false }
+                    },
+                    line_linked: {
+                        enable: false,
+                        distance: 500,
+                        color: "#ffffff",
+                        opacity: 0.4,
+                        width: 2
+                    },
+                    move: {
+                        enable: true,
+                        speed: 7.8914764163227265 * speedMult,
+                        direction: "top",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                        attract: { enable: false, rotateX: 600, rotateY: 1200 }
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: false, mode: "bubble" },
+                        onclick: { enable: false, mode: "repulse" },
+                        resize: true
+                    },
+                    modes: {
+                        grab: { distance: 400, line_linked: { opacity: 0.5 } },
+                        bubble: { distance: 400, size: 4, duration: 0.3, opacity: 1, speed: 3 },
+                        repulse: { distance: 200, duration: 0.4 },
+                        push: { particles_nb: 4 },
+                        remove: { particles_nb: 2 }
+                    }
+                },
+                retina_detect: true
+            };
+        }
+        
+        // Initialize particles
+        let particlesInstance;
+        let isParticlesActive = true;
+        
+        function initParticles() {
+            // Destroy existing instance if present
+            if (particlesInstance) {
+                particlesInstance.pJS.fn.vendors.destroypJS();
+            }
+            
+            particlesInstance = particlesJS('particles-js', getParticlesConfig());
+        }
+        
+        function toggleParticles() {
+            if (isParticlesActive) {
+                document.getElementById('particles-js').style.display = 'none';
+                isParticlesActive = false;
+            } else {
+                document.getElementById('particles-js').style.display = 'block';
+                isParticlesActive = true;
+            }
+        }
+        
+        function resetParticles() {
+            initParticles();
+        }
+        
+        // Start particles when page loads
+        window.onload = function() {
+            initParticles();
+        };
+    </script>
+</body>
+</html>
